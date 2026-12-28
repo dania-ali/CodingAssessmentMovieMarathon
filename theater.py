@@ -3,15 +3,20 @@
 # Work in order: Level 1 first, then 2, 3, 4, 5. Run "python check.py" any time.
 #
 # My plan:
-#
-
+#   Level 1: Scans each row from left to right and collects every "O". Rows and seats are numbered so use range + 1 or enumerate with start=1 to give the numers the ticket counter uses directly
 from data import CHART, EVENTS, SHOWS
 
 
 # -------- Level 1 --------
 # Every open seat, as a list of (row, seat).
 def open_seats(chart):
-    return None
+    seats = []
+    for row_num, row in enumerate(chart, start=1):
+        for seat_num, seat in enumerate(row, start=1):
+            if seat == "O":
+                seats.append((row_num, seat_num))
+
+    return seats
 
 
 # -------- Level 2 --------
