@@ -4,6 +4,7 @@
 #
 # My plan:
 #   Level 1: Scans each row from left to right and collects every "O". Rows and seats are numbered so use range + 1 or enumerate with start=1 to give the numers the ticket counter uses directly
+#   Level 2:For every row, go through it with a window of 'size' seats across it, starting at every position that still fits. if every seat in the window is open, build list of pairs for that window and add it to the results.
 from data import CHART, EVENTS, SHOWS
 
 
@@ -23,7 +24,17 @@ def open_seats(chart):
 # Every way to seat `size` people side by side in one row.
 # Each way is a list of (row, seat).
 def all_spots(chart, size):
-    return None
+    spots = []
+    for row_num, row in enumerate(chart, start=1):
+        for start in range(len(row)-size+1):
+            block = row[start:start + size]
+            if all(seat == "O" for seat in block):
+                spot = []
+                for i in range(size):
+                    seat_num = start +i +1
+                    spot.append((row_num, seat_num))
+                spots.append(spot)
+    return spots
 
 
 # -------- Level 3 --------
@@ -48,4 +59,5 @@ def marathon_plan(shows, size):
 
 if __name__ == "__main__":
     # Try your functions here.
-    print(open_seats(CHART))
+    #print(open_seats(CHART))
+    print(all_spots(CHART, 2))
